@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div><strong>Leaf &amp; Lore</strong><span>LIBRARY PORTAL</span></div>
+      </div>
+      <div class="nav-label">MENU</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-page="books"><span class="nav-icon">▤</span>Books</button>
+        <button class="nav-link" data-page="students"><span class="nav-icon">♙</span>Customers</button>
+        <button class="nav-link" data-page="transactions"><span class="nav-icon">⇄</span>Issue &amp; Return</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Manage your library with ease.</p></div>
+        <div class="profile"><div class="avatar">AD</div><div><strong>Administrator</strong><span>Library Admin</span></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Library / <strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="today" id="today"></span><div class="top-avatar">AD</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h1>Good day, Administrator <span>✦</span></h1><p class="subheading">Here’s what’s happening in your library today.</p></div>
+          <button class="primary-btn" data-goto="books">＋ Add a book</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total books</span><span class="stat-icon lavender">▤</span></div><strong id="totalBooks">0</strong><small><i class="dot purple"></i> In your collection</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Registered students</span><span class="stat-icon mint">♙</span></div><strong id="totalStudents">0</strong><small><i class="dot green"></i> Active members</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Books issued</span><span class="stat-icon peach">⇧</span></div><strong id="issuedBooks">0</strong><small><i class="dot orange"></i> Currently borrowed</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Overdue books</span><span class="stat-icon rose">◷</span></div><strong id="overdueBooks">0</strong><small><i class="dot red"></i> Need attention</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Recent activity</h2><p>Latest library transactions</p></div><button class="text-btn" data-goto="transactions">View all →</button></div>
+            <div id="recentActivity" class="activity-list"></div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Quick actions</h2><p>Common library tasks</p></div></div>
+            <button class="quick-action" data-goto="books"><span class="quick-icon lavender">＋</span><span><b>Add new book</b><small>Add a title to your collection</small></span><span class="arrow">→</span></button>
+            <button class="quick-action" data-goto="students"><span class="quick-icon mint">♙</span><span><b>Register student</b><small>Create a library membership</small></span><span class="arrow">→</span></button>
+            <button class="quick-action" data-goto="transactions"><span class="quick-icon peach">⇄</span><span><b>Issue a book</b><small>Record a new book loan</small></span><span class="arrow">→</span></button>
+          </article>
+        </div>
+        <article class="panel popular-panel">
+          <div class="panel-heading"><div><h2>Collection snapshot</h2><p>A few titles in your library</p></div><button class="text-btn" data-goto="books">Manage books →</button></div>
+          <div id="collectionSnapshot" class="book-strip"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-books">
+        <div class="page-heading"><div><p class="eyebrow">COLLECTION</p><h1>Books</h1><p class="subheading">Add, update and keep track of your library collection.</p></div><button class="primary-btn" id="addBookBtn">＋ Add book</button></div>
+        <div class="panel table-panel">
+          <div class="table-toolbar"><div class="search-box"><span>⌕</span><input id="bookSearch" placeholder="Search by title, author or ID..."></div><span class="result-count" id="bookCount"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>BOOK ID</th><th>CATEGORY</th><th>AVAILABLE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="booksTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-students">
+        <div class="page-heading"><div><p class="eyebrow">MEMBERS</p><h1>Customers</h1><p class="subheading">Manage customer profiles and library membership details.</p></div><button class="primary-btn" id="addStudentBtn">＋ Add customer</button></div>
+        <div class="panel table-panel">
+          <div class="table-toolbar"><div class="search-box"><span>⌕</span><input id="studentSearch" placeholder="Search by name, phone, email or customer ID..."></div><span class="result-count" id="studentCount"></span></div>
+          <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>CUSTOMER ID</th><th>PHONE</th><th>EMAIL</th><th>ADDRESS</th><th>BUY / RENT</th><th>BOOKS ISSUED</th><th>DATE</th><th>RETURN PERIOD</th><th>ACTIONS</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-transactions">
+        <div class="page-heading"><div><p class="eyebrow">CIRCULATION</p><h1>Issue &amp; Return</h1><p class="subheading">Track borrowed books and process returns.</p></div><button class="primary-btn" id="issueBookBtn">＋ Issue a book</button></div>
+        <div class="panel table-panel">
+          <div class="table-toolbar"><div class="search-box"><span>⌕</span><input id="transactionSearch" placeholder="Search transactions..."></div><div class="filter-tabs"><button class="filter-tab active" data-filter="all">All</button><button class="filter-tab" data-filter="issued">Issued</button><button class="filter-tab" data-filter="returned">Returned</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>STUDENT</th><th>ISSUED ON</th><th>DUE DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="transactionsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><p class="eyebrow">INSIGHTS</p><h1>Library reports</h1><p class="subheading">A quick summary of your library records.</p></div><button class="secondary-btn" id="exportBtn">↓ Export CSV</button></div>
+        <div class="stats-grid report-stats">
+          <article class="stat-card"><div class="stat-top"><span>Total titles</span><span class="stat-icon lavender">▤</span></div><strong id="reportTitles">0</strong><small>Book records</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Copies available</span><span class="stat-icon mint">✓</span></div><strong id="reportAvailable">0</strong><small>Ready to borrow</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Completed returns</span><span class="stat-icon peach">↩</span></div><strong id="reportReturns">0</strong><small>Returned transactions</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Outstanding loans</span><span class="stat-icon rose">◷</span></div><strong id="reportLoans">0</strong><small>Currently issued</small></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h2>Transaction history</h2><p>All recorded issue and return activity</p></div></div><div id="reportHistory" class="activity-list"></div></article>
+      </section>
+      <footer>© 2026 Leaf &amp; Lore Library. <span>Made for better reading.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">LIBRARY RECORD</p><h2 id="modalTitle">Add book</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveModal">Save record</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
